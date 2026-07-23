@@ -1,7 +1,5 @@
 package ca.tetervak.flowerdataservice.data.jpa;
 
-import org.springframework.data.rest.core.annotation.RestResource;
-
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
@@ -16,7 +14,6 @@ public class Flower {
     private BigDecimal price = BigDecimal.valueOf(0.0);
     private String description = "";
 
-    @RestResource(exported = false)
     @OneToOne(cascade = CascadeType.ALL)
     private Picture picture = null;
 
