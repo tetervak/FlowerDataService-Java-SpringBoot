@@ -34,7 +34,7 @@ public class FlowersController {
     public Flower getFlowerById(@PathVariable String id) throws NoResourceFoundException {
         log.trace("getFlowerById() is called with id={}", id);
         return flowerRepository.findById(id)
-                .orElseThrow(() -> new NoResourceFoundException(HttpMethod.GET, "", "/api/cities/" + id));
+                .orElseThrow(() -> new NoResourceFoundException(HttpMethod.GET, "", "/api/flowers/" + id));
     }
 
 }
