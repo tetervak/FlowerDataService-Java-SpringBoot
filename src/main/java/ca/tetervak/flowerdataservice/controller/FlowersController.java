@@ -31,11 +31,10 @@ public class FlowersController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Flower> getFlowerById(@PathVariable String id) throws NoResourceFoundException {
+    public Flower getFlowerById(@PathVariable String id) throws NoResourceFoundException {
         log.trace("getFlowerById() is called with id={}", id);
         return flowerRepository.findById(id)
-                .map(ResponseEntity::ok)
-                .orElseThrow(() -> new NoResourceFoundException(HttpMethod.GET, null, "/api/cities/" + id));
+                .orElseThrow(() -> new NoResourceFoundException(HttpMethod.GET, "", "/api/cities/" + id));
     }
 
 }
